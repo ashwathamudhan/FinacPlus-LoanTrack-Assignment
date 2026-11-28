@@ -308,3 +308,99 @@ maxSurge: 1 and maxUnavailable: 0.
 Liveness checks process health, while readiness checks
 database availability. A startup probe allows additional
 time for application initialization.
+
+## Kubernetes Application Functionality Testing
+
+- Application access: `minikube service frontend -n loantrack --url`
+- Initial database record count:
+- Test borrower: Kubernetes Test User
+- Loan amount: 450000
+- Property city: Bengaluru
+- Loan status: PENDING
+- Record count after submission:
+- PostgreSQL verification result:
+- Browser refresh verification:
+- Final test result:
+
+### Evidence
+
+- Kubernetes application screenshot
+- New loan submission screenshot
+- PostgreSQL query output
+- Backend API logs
+
+## Kubernetes DNS and Internal Connectivity Testing
+
+### Database Service DNS
+
+- Short DNS name: `db`
+- Fully qualified DNS name: `db.loantrack.svc.cluster.local`
+- Resolved ClusterIP:
+- DNS verification result:
+
+### Backend-to-Database Connectivity
+
+- Source: Flask backend Pod
+- Destination: Database Service
+- Destination port: 5432
+- TCP connection result:
+
+### Frontend-to-Backend Connectivity
+
+- Source: Nginx frontend Pod
+- Destination: Backend Service
+- Destination port: 5000
+- Health endpoint result:
+- Readiness endpoint result:
+- Loan API result:
+- Nginx reverse proxy result:
+
+### Service Exposure
+
+- Database: ClusterIP
+- Backend: ClusterIP
+- Frontend: NodePort
+- Frontend NodePort: 30080
+
+### Actual Terminal Outputs
+
+Paste verified DNS, TCP connectivity and HTTP response outputs here.
+
+### Kubernetes Horizontal Scaling Test
+
+- Objective: Verify manual horizontal scaling.
+- Component: Backend Deployment.
+- Initial replicas: 1.
+- Scale-up target: 3.
+- Actual ready replicas: [Observed count]
+- Backend Service endpoints: [Observed count]
+- Application verification: [Observed result]
+- Scale-down target: 1.
+- Final ready replicas: [Observed count]
+- Result: [PASS or FAIL]
+
+Evidence:
+
+- stage9-14-before-scaling.png
+- stage9-15-backend-scaled-to-three.png
+- stage9-16-replicaset-verification.png
+- stage9-17-application-after-scaling.png
+- stage9-18-backend-scaled-down.png
+
+### D4 - Kubernetes Scaling and Load Balancing
+
+- Backend scaled from 1 to 3 replicas.
+- Total requests: 20.
+- Successful requests: 20.
+- HTTP status: 200 OK.
+- Loan records returned: 6.
+
+Request distribution:
+
+- backend-6d5bdbdd69-jrbwz: 6 requests
+- backend-6d5bdbdd69-btf8v: 7 requests
+- backend-6d5bdbdd69-dn5dg: 7 requests
+
+Result: PASS.
+All three backend replicas served requests
+through the Kubernetes backend Service.
