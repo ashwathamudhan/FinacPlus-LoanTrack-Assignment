@@ -404,3 +404,107 @@ Request distribution:
 Result: PASS.
 All three backend replicas served requests
 through the Kubernetes backend Service.
+
+### D4 - Kubernetes Operations
+
+#### Backend Scaling and Load Balancing
+
+#### Rolling Update and Rollback
+
+#### Backend Pod Self-Healing
+
+#### PostgreSQL Data Persistence
+
+#### Final Kubernetes Resources
+
+#### Database DNS and Connectivity Service name: db
+
+Fully qualified DNS: db.loantrack.svc.cluster.local
+Resolved IP: 10.104.26.213
+Port: 5432
+Connection result: Connected successfully
+
+out put
+PS C:\Users\Ashwath Amudhan C A\Desktop\Finacplus Dream Intern\FinacPlus LoanTrack Assignment> Get-ChildItem .\k8s -Recurse -File | Select-Object FullName
+
+FullName
+
+---
+
+C:\Users\Ashwath Amudhan C A\Desktop\Finacplus Dream Intern\FinacPlus LoanTrack A...
+C:\Users\Ashwath Amudhan C A\Desktop\Finacplus Dream Intern\FinacPlus LoanTrack A...
+C:\Users\Ashwath Amudhan C A\Desktop\Finacplus Dream Intern\FinacPlus LoanTrack A...
+C:\Users\Ashwath Amudhan C A\Desktop\Finacplus Dream Intern\FinacPlus LoanTrack A...
+C:\Users\Ashwath Amudhan C A\Desktop\Finacplus Dream Intern\FinacPlus LoanTrack A...
+C:\Users\Ashwath Amudhan C A\Desktop\Finacplus Dream Intern\FinacPlus LoanTrack A...
+C:\Users\Ashwath Amudhan C A\Desktop\Finacplus Dream Intern\FinacPlus LoanTrack A...
+C:\Users\Ashwath Amudhan C A\Desktop\Finacplus Dream Intern\FinacPlus LoanTrack A...
+C:\Users\Ashwath Amudhan C A\Desktop\Finacplus Dream Intern\FinacPlus LoanTrack A...
+C:\Users\Ashwath Amudhan C A\Desktop\Finacplus Dream Intern\FinacPlus LoanTrack A...
+C:\Users\Ashwath Amudhan C A\Desktop\Finacplus Dream Intern\FinacPlus LoanTrack A...
+
+PS C:\Users\Ashwath Amudhan C A\Desktop\Finacplus Dream Intern\FinacPlus LoanTrack Assignment> minikube status
+minikube
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+
+PS C:\Users\Ashwath Amudhan C A\Desktop\Finacplus Dream Intern\FinacPlus LoanTrack Assignment> kubectl get deployments -n loantrack
+NAME READY UP-TO-DATE AVAILABLE AGE
+backend 1/1 1 1 20h
+db 1/1 1 1 20h
+frontend 1/1 1 1 20h
+PS C:\Users\Ashwath Amudhan C A\Desktop\Finacplus Dream Intern\FinacPlus LoanTrack Assignment> kubectl get pvc -n loantrack
+NAME STATUS VOLUME CAPACITY ACCESS MODES STORAGECLASS VOLUMEATTRIBUTESCLASS AGE
+db-pvc Bound pvc-2b7d6ea6-c760-4dab-b5e7-1d737b567413 1Gi RWO standard <unset> 20h
+PS C:\Users\Ashwath Amudhan C A\Desktop\Finacplus Dream Intern\FinacPlus LoanTrack Assignment> bash --version
+GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)
+Copyright (C) 2022 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+
+This is free software; you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+PS C:\Users\Ashwath Amudhan C A\Desktop\Finacplus Dream Intern\FinacPlus LoanTrack Assignment
+
+## Part E2 – Deployment Automation
+
+### Deployment Script
+
+- Script: `scripts/deploy.sh`
+- Automation language: Bash
+- Kubernetes environment: Minikube
+- Container driver: Docker
+
+### Clean Cluster Deployment
+
+Command:
+
+```bash
+MINIKUBE_PROFILE=loantrack-final bash scripts/deploy.sh
+```
+
+Actual output:
+
+[Paste successful deployment output here]
+
+### Idempotency Verification
+
+The deployment script was executed repeatedly against the same cluster.
+
+| Verification | Before         | After          |
+| ------------ | -------------- | -------------- |
+| Deployments  | [Actual value] | [Actual value] |
+| Services     | [Actual value] | [Actual value] |
+| PVC UID      | [Actual UID]   | [Actual UID]   |
+| Loan records | [Actual count] | [Actual count] |
+
+Result: [Record the actual test result]
+
+### Screenshots
+
+- Clean cluster deployment
+- Kubernetes resource verification
+- Working LoanTrack application
+- Idempotency verification
