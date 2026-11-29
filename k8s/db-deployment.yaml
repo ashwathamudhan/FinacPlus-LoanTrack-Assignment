@@ -1,3 +1,4 @@
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -15,6 +16,9 @@ spec:
       labels:
         app: db
     spec:
+      securityContext:
+        fsGroup: 70
+
       containers:
         - name: postgres
           image: loantrack-db:1.0.0
@@ -30,6 +34,9 @@ spec:
             - containerPort: 5432
 
           env:
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+
             - name: POSTGRES_DB
               valueFrom:
                 configMapKeyRef:
