@@ -1,98 +1,65 @@
-# AI Usage Disclosure
+# AI Usage – LoanTrack
 
-## Tool Used
+## 1. Overview
 
-ChatGPT (OpenAI)
+AI tools were used as learning assistants and technical guides throughout
+this assignment. My main objective was to understand the implementation,
+complete the requirements, and develop practical DevOps skills.
 
-## Purpose
+I used AI to organize the project, stay focused, track my progress,
+understand technical concepts, and troubleshoot issues during implementation.
 
-AI assistance is being used to understand DevOps concepts, plan implementation steps, explain commands and configuration, and support troubleshooting and documentation.
+## 2. Tools Used
 
-## Verification
+- **ChatGPT (OpenAI):** Learning, project planning and technical guidance.
+- **GitHub Copilot:** Code suggestions and configuration assistance.
+- **Google Gemini:** Technical references and alternative explanations.
 
-Commands, configurations and generated suggestions will be reviewed and tested locally before being considered complete.
+## 3. AI Usage Summary
 
-## Responsibility
+| Task                        | Tool                    | Accepted as-is                                 | What I changed and why                                                    |
+| --------------------------- | ----------------------- | ---------------------------------------------- | ------------------------------------------------------------------------- |
+| Assignment analysis         | ChatGPT                 | Requirement explanations                       | Organized the case study into manageable tasks.                           |
+| Project planning            | ChatGPT                 | Stage-wise roadmap                             | Divided the work into 12 stages to track progress and stay focused.       |
+| Application development     | ChatGPT, GitHub Copilot | Code structure and suggestions                 | Reviewed and adapted the code to project requirements.                    |
+| Docker and Docker Compose   | ChatGPT, GitHub Copilot | Configuration references                       | Adjusted ports, networking and environment configurations.                |
+| Kubernetes                  | ChatGPT, Gemini         | Concept explanations and YAML references       | Modified probes, services and deployment configurations based on testing. |
+| Testing and troubleshooting | ChatGPT, Gemini         | Diagnostic approaches and test cases           | Executed commands, reviewed actual outputs and applied suitable fixes.    |
+| Deployment automation       | ChatGPT, GitHub Copilot | Bash scripting guidance                        | Adapted the script to my Windows and Minikube environment.                |
+| Documentation               | ChatGPT, Gemini         | Documentation structure and writing assistance | Updated the content using actual implementation details and evidence.     |
 
-The project owner is responsible for understanding the implementation, verifying the results, and ensuring that the submitted evidence reflects actual work.
+## 4. Where AI Guidance Was Misleading
 
-## Usage Log
+### Git Branching Workflow
 
-### Stage 2 – Git and GitHub
+During the initial stages, AI guidance led me towards merging changes
+directly into `main` instead of following the required integration workflow.
+After reviewing the assignment requirements, I corrected my approach and
+followed the feature branch → develop → main workflow through pull requests.
 
-AI assistance used for Git workflow guidance, repository documentation and explanation of version-control concepts.
+### Kubernetes Troubleshooting
 
-Additional usage will be documented during later stages.
+AI sometimes suggested deleting a problematic pod as an immediate solution.
+However, deleting a pod without understanding the issue could cause downtime
+or data loss if persistent storage is not configured correctly.
 
-## Stage 4 – Docker and Containerization
+I learned to inspect pod status, events, logs and storage before performing
+such operations, rather than blindly executing suggested commands.
 
-**AI tool used:** ChatGPT
+## 5. My Approach to Using AI
 
-**Purpose of AI assistance:**
+- Understand the purpose of commands and configurations before execution.
+- Review AI-generated code and modify it wherever necessary.
+- Verify suggestions against assignment requirements and actual outputs.
+- Use terminal logs and test results to identify and resolve issues.
+- Maintain genuine screenshots and troubleshooting evidence.
+- Avoid blindly copying commands, especially destructive operations.
 
-- Understanding Docker images, containers and Dockerfiles.
-- Preparing a multi-stage Dockerfile for the Flask backend.
-- Understanding non-root container execution.
-- Preparing Nginx configuration and the frontend Dockerfile.
-- Preparing the PostgreSQL Dockerfile and database initialization configuration.
-- Understanding Docker health checks and .dockerignore files.
-- Troubleshooting container name conflicts and host port binding errors.
+## 6. Conclusion
 
-**Manual implementation and verification:**
+AI helped me learn faster, organize my work and overcome technical challenges.
+I performed the implementation, deployment, testing and verification myself
+with AI assistance.
 
-- Created Docker configuration files using VS Code.
-- Executed Docker build commands using PowerShell.
-- Verified the backend non-root user.
-- Diagnosed the frontend port conflict using netstat and Windows port exclusion commands.
-- Resolved the port conflict by switching the frontend host port from 8080 to 8081.
-- Verified the frontend container health status.
-- Built and inspected all three Docker images.
-
-**Learning outcomes:**
-
-Understood Docker build contexts, multi-stage builds, image tagging, container networking, port mapping, health checks, database initialization and basic container security.
-
-| Database reliability testing | ChatGPT | Suggested database failure and recovery commands | Executed and verified the commands locally |
-| Startup retry testing | ChatGPT | Suggested bypassing Compose dependencies | Verified actual backend retry and recovery logs |
-| Volume persistence testing | ChatGPT | Explained named volume behavior | Compared database records before and after container recreation |
-
-where AI was misleading !!
-
-During the earlier stages, feature branches were merged
-directly into main instead of develop. This caused the
-Stage 6 feature branch to lack the application files.
-
-The issue was identified when Docker Compose could not
-find its configuration file. The integration branch was
-synchronized, and the branching workflow was corrected
-before continuing.
-
-## Deployment Automation and Troubleshooting
-
-**AI tool used:** ChatGPT
-
-**Tasks assisted:**
-
-- Bash deployment script development.
-- Windows and WSL command compatibility.
-- Kubernetes rollout troubleshooting.
-- PostgreSQL volume permission troubleshooting.
-- Deployment automation and idempotency testing.
-
-**Suggestions accepted:**
-
-- Ordered Kubernetes manifest deployment.
-- Rollout status verification.
-- Bash error handling.
-- Separate Minikube profiles for safe testing.
-
-**Changes made and reasons:**
-
-- Adapted tool resolution for Windows and WSL compatibility.
-- Added LF line-ending configuration for Bash scripts.
-- Updated PostgreSQL volume configuration after observing permission errors during fresh cluster deployment.
-- Selected Minikube-managed kubectl to address client and server version compatibility.
-
-**AI limitations and corrections:**
-
-The initial deployment configuration did not account for PostgreSQL volume ownership during first-time initialization. This was identified through an actual fresh-cluster deployment failure and PostgreSQL container logs. The configuration was subsequently revised to support non-root database initialization.
+My goal was not just to complete the assignment, but to understand the system
+and be able to explain, troubleshoot and modify it independently.
