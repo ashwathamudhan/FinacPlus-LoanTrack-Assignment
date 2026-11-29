@@ -1,68 +1,148 @@
-# LoanTrack – Three-Tier Loan Management Application
+# LoanTrack – DevOps & SRE Assignment
 
-A DevOps/SRE technical assignment demonstrating application development, containerization, database reliability, Kubernetes deployment and automation.
+LoanTrack is a three-tier loan management application built for the FinacPlus DevOps internship technical assignment. It demonstrates containerization, Kubernetes orchestration, persistent storage, reliability testing and automated deployment.
 
-## Technology Stack
+## Application Preview
 
-- Frontend: HTML, CSS, JavaScript and Nginx
-- Backend: Python Flask
-- Database: PostgreSQL
-- Containerization: Docker and Docker Compose
-- Orchestration: Kubernetes with Minikube
-- Automation: Bash
+![LoanTrack dashboard](readme-assets/dashboard.jpg)
 
-## Project Status
+Users can create loan records and view existing loans through a simple web dashboard. New records are stored in PostgreSQL.
 
-Development in progress.
+## Architecture
+
+![Three-tier Kubernetes architecture](readme-assets/architecture.jpeg)
+
+The browser communicates with Nginx, which serves the frontend and proxies API requests to Flask. Flask communicates with PostgreSQL through an internal service. PostgreSQL uses a PersistentVolumeClaim (PVC) to retain data across pod replacements.
+
+## Tools & Technologies
+
+| Layer | Technology |
+|---|---|
+| Frontend | HTML, CSS, JavaScript, Nginx |
+| Backend | Python, Flask |
+| Database | PostgreSQL |
+| Containers | Docker, Docker Compose |
+| Orchestration | Kubernetes, Minikube, kubectl |
+| Automation | Bash |
+| Version control | Git, GitHub |
+| Development | Windows 11, VS Code, Docker Desktop |
+
+## Project Structure
+
+```text
+.
+├── frontend/          # UI, Nginx configuration and Dockerfile
+├── backend/           # Flask API, database connection and Dockerfile
+├── db/                # PostgreSQL initialization and Dockerfile
+├── k8s/               # Deployments, Services, ConfigMap, Secret template, PVC
+├── scripts/deploy.sh  # Deployment automation
+├── compose.yaml       # Local three-tier deployment
+├── .env.example       # Environment variable template
+├── BRANCHING.md       # Git workflow
+├── EVIDENCE.md        # Testing and troubleshooting evidence
+└── AI_USAGE.md        # AI assistance disclosure
+```
+
+## Getting Started
+
+**Prerequisites:** Git, Docker with Compose v2, Minikube, kubectl and Bash. On Windows, start Docker Desktop before running the commands.
+
+Clone the repository:
+
+```bash
+git clone https://github.com/ashwathamudhan/FinacPlus-LoanTrack-Assignment.git
+cd FinacPlus-LoanTrack-Assignment
+```
+
+### Option 1 – Docker Compose
+
+Run from the project root using PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Edit `.env` with your local database configuration before starting the application.
+
+```powershell
+docker compose up -d --build
+docker compose ps
+```
+
+Open [http://localhost:8081](http://localhost:8081).
+
+Stop the application without deleting its database volume:
+
+```powershell
+docker compose down
+```
+
+### Option 2 – Kubernetes with Minikube
+
+Create a local Secret configuration from the template (PowerShell):
+
+```powershell
+Copy-Item k8s/secret.example.yaml k8s/secret.yaml
+```
+
+Edit the local Secret file with your database credentials. Keep the credentials consistent with the application's configuration.
+
+Run the deployment automation from the project root using Bash (on Windows, use a Bash environment that can access the Windows Docker, Minikube and kubectl executables):
+
+```bash
+bash scripts/deploy.sh
+```
+
+Verify the deployment using PowerShell:
+
+```powershell
+kubectl get deployments,pods,services,pvc -n loantrack
+minikube service frontend -n loantrack --url
+```
+
+Use the Minikube profile/context selected by the deployment script. If using a named profile, pass `-p <profile>` to Minikube and `--context <profile>` to kubectl. Open the returned URL in a browser. On Windows with the Docker driver, keep the service tunnel terminal open.
+
+## Application Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/` | Loan management dashboard |
+| GET | `/api/loans` | Retrieve loan records |
+| POST | `/api/loans` | Create a loan record |
+| GET | `/healthz` | Liveness check |
+| GET | `/readyz` | Readiness check |
+
+## Reliability & Security
+
+- Backend pod self-healing and manual scaling from one to three replicas.
+- Rolling update to `v2` and successful rollback to `1.0.0`.
+- PostgreSQL persistence using a 1 Gi PVC.
+- Non-root runtime users for all three application containers.
+- Internal ClusterIP services for backend and database; NodePort for frontend.
+- ConfigMap and Secret-based configuration; local credential files excluded from Git.
+
+## Final Results
+
+| Verification | Observed result |
+|---|---|
+| Kubernetes deployments | All three ready (1/1 each) |
+| Database storage | PVC Bound, 1 Gi |
+| Loan creation and retrieval | Successful; seven records in final test |
+| Health and readiness | `OK` and `{"status":"ready"}` |
+| Pod replacement | Backend recovered automatically |
+| Database persistence | Six records retained after database pod deletion |
+| Deployment automation | Successful deployment and application access |
+
+![Successful loan creation](readme-assets/loan-created.jpg)
+
+![Final Kubernetes and API verification](readme-assets/kubernetes-verification.jpg)
 
 ## Documentation
 
-- BRANCHING.md – Git branching strategy
-- EVIDENCE.md – Verification and testing evidence
-- AI_USAGE.md – AI assistance disclosure
+- [Evidence and troubleshooting](EVIDENCE.md)
+- [Git branching workflow](BRANCHING.md)
+- [AI usage disclosure](AI_USAGE.md)
 
-## Security
+---
 
-Secrets and environment-specific credentials must not be committed to the repository.
-
-## Setup Instructions
-
-To be added as the application is implemented and verified.
-
-## Docker Containerization
-
-LoanTrack consists of three independently containerized application tiers.
-
-| Component | Technology   | Container Port |
-| --------- | ------------ | -------------- |
-| Frontend  | Nginx        | 80             |
-| Backend   | Python Flask | 5000           |
-| Database  | PostgreSQL   | 5432           |
-
-### Build Docker Images
-
-Run the following commands from the project root:
-
-```bash
-docker build -t loantrack-backend:1.0.0 ./backend
-docker build -t loantrack-frontend:1.0.0 ./frontend
-docker build -t loantrack-db:1.0.0 ./db
-```
-
-### Verify Images
-
-```bash
-docker images --filter "reference=loantrack-*"
-```
-
-### Container Configuration
-
-- Multi-stage backend Docker build.
-- Non-root backend application user.
-- Version-tagged base images.
-- Separate health checks for each application tier.
-- Nginx reverse proxy for backend API requests.
-- PostgreSQL migration and seed initialization.
-- Docker build context exclusions using .dockerignore.
-
-Docker Compose will be used to configure service networking, environment variables and persistent database storage.
+If you found this project useful, consider giving the repository a ⭐.
