@@ -66,3 +66,33 @@ The issue was identified when Docker Compose could not
 find its configuration file. The integration branch was
 synchronized, and the branching workflow was corrected
 before continuing.
+
+## Deployment Automation and Troubleshooting
+
+**AI tool used:** ChatGPT
+
+**Tasks assisted:**
+
+- Bash deployment script development.
+- Windows and WSL command compatibility.
+- Kubernetes rollout troubleshooting.
+- PostgreSQL volume permission troubleshooting.
+- Deployment automation and idempotency testing.
+
+**Suggestions accepted:**
+
+- Ordered Kubernetes manifest deployment.
+- Rollout status verification.
+- Bash error handling.
+- Separate Minikube profiles for safe testing.
+
+**Changes made and reasons:**
+
+- Adapted tool resolution for Windows and WSL compatibility.
+- Added LF line-ending configuration for Bash scripts.
+- Updated PostgreSQL volume configuration after observing permission errors during fresh cluster deployment.
+- Selected Minikube-managed kubectl to address client and server version compatibility.
+
+**AI limitations and corrections:**
+
+The initial deployment configuration did not account for PostgreSQL volume ownership during first-time initialization. This was identified through an actual fresh-cluster deployment failure and PostgreSQL container logs. The configuration was subsequently revised to support non-root database initialization.
